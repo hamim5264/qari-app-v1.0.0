@@ -1,0 +1,26 @@
+{
+  "continue": "Devam et",
+  "get_started": "Başla",
+  "welcome": "QARI'ye hoş geldiniz",
+  "recite": "Mikrofona dokunun ve okumaya başlayın",
+  "skip": "Şu anda okuyamıyorum",
+  "premium": "QARI 24/7 Premium",
+  "progress": "Hedeflerine ulaş!",
+
+  "incorrect_words": "Hatalı kelimeler",
+  "expected": "Beklenen",
+  "recited": "Okunan",
+  "demo_only": "Sadece gösterim amaçlı",
+
+  "supervision": "Öğretmen/Ebeveyn gözetimi",
+  "mistake_detection": "Hata tespiti",
+  "tashkeel_mistakes": "Tashkeel hataları",
+
+  "weekly_activity": "Haftalık aktivite",
+  "this_week": "Bu hafta",
+  "weekly_read_time": "Bu hafta 3 saat 45 dakika okudunuz",
+  "auto_tracking": "Tüm okuma ve dinleme aktivitelerinin otomatik takibi.",
+  "motivation_desc": "Rozetler, hatırlatmalar, seriler ve ödüllerle motive kalın.",
+
+  "recite_title": "QARI 24/7 gerçek zamanlı olarak hataları dinler ve vurgular"
+}

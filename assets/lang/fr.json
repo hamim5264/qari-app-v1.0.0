@@ -1,0 +1,26 @@
+{
+  "continue": "Continuer",
+  "get_started": "Commencer",
+  "welcome": "Bienvenue sur",
+  "recite": "Appuyez sur le micro et commencez à réciter",
+  "skip": "Je ne peux pas réciter maintenant",
+  "premium": "QARI 24/7 Premium",
+  "progress": "Atteignez vos objectifs !",
+
+  "incorrect_words": "Mots incorrects",
+  "expected": "Attendu",
+  "recited": "Récité",
+  "demo_only": "À des fins de démonstration uniquement",
+
+  "supervision": "Supervision des enseignants/parents",
+  "mistake_detection": "Détection des erreurs",
+  "tashkeel_mistakes": "Erreurs de tashkeel",
+
+  "weekly_activity": "Activité hebdomadaire",
+  "this_week": "Cette semaine",
+  "weekly_read_time": "Vous avez lu 3 heures et 45 minutes cette semaine",
+  "auto_tracking": "Suivi automatique de toutes les activités de lecture et d’écoute.",
+  "motivation_desc": "Restez motivé et inspiré grâce aux badges, rappels, séries et récompenses.",
+
+  "recite_title": "QARI 24/7 écoute et met en évidence les erreurs en temps réel"
+}
