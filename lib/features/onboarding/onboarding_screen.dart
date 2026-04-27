@@ -1,20 +1,20 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:qari/features/onboarding/widgets/onboarding_premium_page.dart';
 import 'package:qari/features/onboarding/widgets/onboarding_progress_page.dart';
-import 'package:shared_preferences/shared_preferences.dart';
 import '../../core/localization/app_localizations.dart';
-import '../auth/screens/login_screen.dart';
+import '../auth/state/auth_state.dart';
 import 'widgets/onboarding_page.dart';
 import 'widgets/language_selector.dart';
 
-class OnboardingScreen extends StatefulWidget {
+class OnboardingScreen extends ConsumerStatefulWidget {
   const OnboardingScreen({super.key});
 
   @override
-  State<OnboardingScreen> createState() => _OnboardingScreenState();
+  ConsumerState<OnboardingScreen> createState() => _OnboardingScreenState();
 }
 
-class _OnboardingScreenState extends State<OnboardingScreen> {
+class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
   final PageController _controller = PageController();
   int currentPage = 0;
 
@@ -25,18 +25,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
         curve: Curves.easeInOut,
       );
     } else {
-      final prefs = await SharedPreferences.getInstance();
-
-      /// ✅ Save onboarding completed
-      await prefs.setBool("onboarding_done", true);
-
-      /// ✅ Navigate to Login
-      if (!mounted) return;
-
-      Navigator.pushReplacement(
-        context,
-        MaterialPageRoute(builder: (_) => const LoginScreen()),
-      );
+      ref.read(authProvider.notifier).setOnboardingDone();
     }
   }
 

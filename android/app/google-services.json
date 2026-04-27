@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "911519797959",
+    "project_id": "qari-app-ee702",
+    "storage_bucket": "qari-app-ee702.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:911519797959:android:6ab71a22b8055c689fe4e2",
+        "android_client_info": {
+          "package_name": "com.example.qari"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDooq6Vr6z1lYgd25K1HfgyGuEYH2YTpHA"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

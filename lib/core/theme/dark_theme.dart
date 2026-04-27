@@ -14,6 +14,12 @@ class DarkTheme {
       bodyMedium: TextStyle(color: AppColors.darkTextSecondary),
     ),
 
+    textSelectionTheme: const TextSelectionThemeData(
+      cursorColor: AppColors.primary,
+      selectionColor: AppColors.primary,
+      selectionHandleColor: AppColors.primary,
+    ),
+
     appBarTheme: const AppBarTheme(
       backgroundColor: Colors.transparent,
       elevation: 0,
