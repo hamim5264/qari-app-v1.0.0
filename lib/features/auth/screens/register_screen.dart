@@ -176,12 +176,16 @@ class _RegisterScreenState extends ConsumerState<RegisterScreen> {
               children: [
                 _SocialCircleButton(
                   icon: Icons.g_mobiledata,
-                  onPressed: () {},
+                  onPressed: () {
+                    SnackbarUtils.showSnackbar(context, message: "this feature will be available in 2nd phase");
+                  },
                 ),
                 const SizedBox(width: 24),
                 _SocialCircleButton(
                   icon: Icons.apple,
-                  onPressed: () {},
+                  onPressed: () {
+                    SnackbarUtils.showSnackbar(context, message: "this feature will be available in 2nd phase");
+                  },
                 ),
               ],
             ),

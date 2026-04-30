@@ -32,7 +32,9 @@ class UserModel {
       isEmailVerified: json['is_email_verified'] ?? false,
       firstName: json['first_name'],
       lastName: json['last_name'],
-      profileImageUrl: json['profile_image_url'],
+      profileImageUrl: json['profile_image_url'] != null 
+          ? "\${json['profile_image_url']}?v=\${DateTime.now().millisecondsSinceEpoch}"
+          : null,
       subscriptionPlan: json['subscription_plan'],
       subscriptionEndDate: json['subscription_end_date'] != null
           ? DateTime.parse(json['subscription_end_date'])

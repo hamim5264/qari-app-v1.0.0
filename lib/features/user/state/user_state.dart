@@ -8,12 +8,14 @@ class UserState {
   final UserSettings? settings;
   final bool isLoading;
   final String? error;
+  final int profileImageTimestamp;
 
   UserState({
     this.user,
     this.settings,
     this.isLoading = false,
     this.error,
+    this.profileImageTimestamp = 0,
   });
 
   UserState copyWith({
@@ -21,12 +23,14 @@ class UserState {
     UserSettings? settings,
     bool? isLoading,
     String? error,
+    int? profileImageTimestamp,
   }) {
     return UserState(
       user: user ?? this.user,
       settings: settings ?? this.settings,
       isLoading: isLoading ?? this.isLoading,
       error: error ?? this.error,
+      profileImageTimestamp: profileImageTimestamp ?? this.profileImageTimestamp,
     );
   }
 }
@@ -72,6 +76,7 @@ class UserNotifier extends Notifier<UserState> {
     state = state.copyWith(isLoading: true, error: null);
     try {
       await ref.read(userServiceProvider).uploadProfilePicture(path);
+      state = state.copyWith(profileImageTimestamp: DateTime.now().millisecondsSinceEpoch);
       await fetchProfileAndSettings();
     } catch (e) {
       state = state.copyWith(isLoading: false, error: e.toString());

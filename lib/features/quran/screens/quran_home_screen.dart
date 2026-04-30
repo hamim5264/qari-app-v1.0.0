@@ -6,7 +6,6 @@ import '../../user/state/user_state.dart';
 import '../../notifications/state/notification_state.dart';
 import '../../notifications/screens/notifications_screen.dart';
 import '../../progress/state/progress_state.dart';
-import '../../leaderboard/screens/leaderboard_screen.dart';
 import '../../community/screens/community_screen.dart';
 import 'recitation_screen.dart';
 import '../models/surah_model.dart';
@@ -31,7 +30,6 @@ class _QuranHomeScreenState extends ConsumerState<QuranHomeScreen> {
   @override
   Widget build(BuildContext context) {
     final userState = ref.watch(userProvider);
-    final user = userState.user;
     final notificationState = ref.watch(notificationProvider);
     final progressState = ref.watch(progressProvider);
     final isDark = Theme.of(context).brightness == Brightness.dark;
@@ -52,7 +50,7 @@ class _QuranHomeScreenState extends ConsumerState<QuranHomeScreen> {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 const SizedBox(height: 20),
-                _buildHeader(context, user, notificationState.unreadCount, isDark, t),
+                _buildHeader(context, userState, notificationState.unreadCount, isDark, t),
                 const SizedBox(height: 30),
                 _buildRecitationCard(context, isDark, t),
                 const SizedBox(height: 24),
@@ -128,14 +126,15 @@ class _QuranHomeScreenState extends ConsumerState<QuranHomeScreen> {
     );
   }
 
-  Widget _buildHeader(BuildContext context, user, int unreadCount, bool isDark, AppLocalizations t) {
+  Widget _buildHeader(BuildContext context, UserState userState, int unreadCount, bool isDark, AppLocalizations t) {
+    final user = userState.user;
     return Row(
       children: [
         CircleAvatar(
           radius: 26,
           backgroundColor: isDark ? Colors.white12 : Colors.grey[200],
           backgroundImage: user?.profileImageUrl != null
-              ? NetworkImage(user!.profileImageUrl!)
+              ? NetworkImage("${user!.profileImageUrl!}?t=${userState.profileImageTimestamp}")
               : const AssetImage('assets/images/others/user.png') as ImageProvider,
         ),
         const SizedBox(width: 12),
@@ -218,7 +217,7 @@ class _QuranHomeScreenState extends ConsumerState<QuranHomeScreen> {
                   color: Color(0xFF14A38B),
                   shape: BoxShape.circle,
                 ),
-                child: const Icon(Icons.mic_none_rounded, color: Colors.white, size: 28),
+                child: const Icon(Icons.mic, color: Colors.white, size: 28),
               ),
             ),
             const SizedBox(height: 16),

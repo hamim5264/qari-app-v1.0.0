@@ -3,6 +3,12 @@ import '../models/surah_model.dart';
 import '../models/recitation_model.dart';
 import '../service/quran_service.dart';
 
+enum ReadingLayoutType {
+  book,
+  quranText,
+  translation,
+}
+
 class QuranState {
   final List<Surah> surahs;
   final List<Reciter> reciters;
@@ -10,6 +16,10 @@ class QuranState {
   final Recitation? currentRecitation;
   final bool isLoading;
   final String? error;
+  final bool showTranslation;
+  final bool showVerses;
+  final ReadingLayoutType readingLayout;
+  final double fontSize;
 
   QuranState({
     this.surahs = const [],
@@ -18,6 +28,10 @@ class QuranState {
     this.currentRecitation,
     this.isLoading = false,
     this.error,
+    this.showTranslation = true,
+    this.showVerses = true,
+    this.readingLayout = ReadingLayoutType.quranText,
+    this.fontSize = 26.0,
   });
 
   QuranState copyWith({
@@ -27,6 +41,10 @@ class QuranState {
     Recitation? currentRecitation,
     bool? isLoading,
     String? error,
+    bool? showTranslation,
+    bool? showVerses,
+    ReadingLayoutType? readingLayout,
+    double? fontSize,
   }) {
     return QuranState(
       surahs: surahs ?? this.surahs,
@@ -35,6 +53,10 @@ class QuranState {
       currentRecitation: currentRecitation ?? this.currentRecitation,
       isLoading: isLoading ?? this.isLoading,
       error: error ?? this.error,
+      showTranslation: showTranslation ?? this.showTranslation,
+      showVerses: showVerses ?? this.showVerses,
+      readingLayout: readingLayout ?? this.readingLayout,
+      fontSize: fontSize ?? this.fontSize,
     );
   }
 }
@@ -73,6 +95,22 @@ class QuranNotifier extends Notifier<QuranState> {
     } catch (e) {
       state = state.copyWith(isLoading: false, error: e.toString());
     }
+  }
+
+  void toggleTranslation() {
+    state = state.copyWith(showTranslation: !state.showTranslation);
+  }
+
+  void toggleVerses() {
+    state = state.copyWith(showVerses: !state.showVerses);
+  }
+
+  void updateReadingLayout(ReadingLayoutType layout) {
+    state = state.copyWith(readingLayout: layout);
+  }
+
+  void updateFontSize(double size) {
+    state = state.copyWith(fontSize: size);
   }
 }
 

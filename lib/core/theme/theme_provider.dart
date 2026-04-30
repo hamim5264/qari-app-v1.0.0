@@ -18,6 +18,8 @@ class ThemeNotifier extends Notifier<ThemeMode> {
       state = ThemeMode.light;
     } else if (theme == 'Dark') {
       state = ThemeMode.dark;
+    } else if (theme == 'System' || theme == 'Default') {
+      state = ThemeMode.system;
     } else {
       state = ThemeMode.system;
     }

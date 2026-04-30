@@ -59,7 +59,7 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
                     radius: 55,
                     backgroundColor: Colors.grey[900],
                     backgroundImage: user?.profileImageUrl != null
-                        ? NetworkImage(user!.profileImageUrl!)
+                        ? NetworkImage("${user!.profileImageUrl!}?t=${userState.profileImageTimestamp}")
                         : const AssetImage('assets/images/others/user.png') as ImageProvider,
                   ),
                   Positioned(

@@ -8,7 +8,6 @@ import 'language_settings_screen.dart';
 import 'theme_settings_screen.dart';
 import 'subscription_screen.dart';
 import 'add_feature_screen.dart';
-import '../../auth/state/auth_state.dart';
 
 class SettingsScreen extends ConsumerWidget {
   const SettingsScreen({super.key});
@@ -16,7 +15,6 @@ class SettingsScreen extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final userState = ref.watch(userProvider);
-    final user = userState.user;
     final isDark = Theme.of(context).brightness == Brightness.dark;
     final t = AppLocalizations.of(context)!;
 
@@ -30,17 +28,14 @@ class SettingsScreen extends ConsumerWidget {
             fontWeight: FontWeight.bold,
           ),
         ),
-        leading: IconButton(
-          icon: Icon(Icons.arrow_back_ios, color: isDark ? Colors.white : Colors.black, size: 20),
-          onPressed: () => Navigator.of(context).pop(),
-        ),
+        automaticallyImplyLeading: false,
         backgroundColor: Colors.transparent,
         elevation: 0,
       ),
       body: ListView(
         padding: const EdgeInsets.symmetric(horizontal: 16),
         children: [
-          _buildProfileCard(context, user, isDark, t),
+          _buildProfileCard(context, userState, isDark, t),
           const SizedBox(height: 24),
           _buildSectionHeader(t.t("display"), isDark),
           _SettingsTile(
@@ -136,7 +131,8 @@ class SettingsScreen extends ConsumerWidget {
     );
   }
 
-  Widget _buildProfileCard(BuildContext context, user, bool isDark, AppLocalizations t) {
+  Widget _buildProfileCard(BuildContext context, UserState userState, bool isDark, AppLocalizations t) {
+    final user = userState.user;
     return GestureDetector(
       onTap: () {
         Navigator.push(context, MaterialPageRoute(builder: (_) => const ProfileScreen()));
@@ -153,7 +149,7 @@ class SettingsScreen extends ConsumerWidget {
               radius: 32,
               backgroundColor: Colors.white12,
               backgroundImage: user?.profileImageUrl != null
-                  ? NetworkImage(user!.profileImageUrl!)
+                  ? NetworkImage("${user!.profileImageUrl!}?t=${userState.profileImageTimestamp}")
                   : const AssetImage('assets/images/others/user.png') as ImageProvider,
             ),
             const SizedBox(width: 16),

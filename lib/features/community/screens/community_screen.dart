@@ -47,21 +47,26 @@ class _CommunityScreenState extends ConsumerState<CommunityScreen> {
             children: [
               _buildCreateCard(isDark, t),
               const SizedBox(height: 32),
-              Row(
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                children: [
-                  Text(
-                    "Explore Communities",
-                    style: TextStyle(color: isDark ? Colors.white : Colors.black, fontWeight: FontWeight.bold, fontSize: 18),
-                  ),
-                  TextButton(onPressed: () {}, child: const Text("See All", style: TextStyle(color: Colors.grey, fontSize: 12))),
-                ],
-              ),
               const SizedBox(height: 16),
               if (state.isLoading && state.communities.isEmpty)
                 const Center(child: CircularProgressIndicator())
-              else
-                ...state.communities.map((c) => _buildCommunityTile(c, isDark)),
+              else ...[
+                if (state.communities.any((c) => c.userRole != null)) ...[
+                  Text(
+                    "My Communities",
+                    style: TextStyle(color: isDark ? Colors.white : Colors.black, fontWeight: FontWeight.bold, fontSize: 18),
+                  ),
+                  const SizedBox(height: 12),
+                  ...state.communities.where((c) => c.userRole != null).map((c) => _buildCommunityTile(c, isDark)),
+                  const SizedBox(height: 24),
+                ],
+                Text(
+                  "Explore Communities",
+                  style: TextStyle(color: isDark ? Colors.white : Colors.black, fontWeight: FontWeight.bold, fontSize: 18),
+                ),
+                const SizedBox(height: 12),
+                ...state.communities.where((c) => c.userRole == null).map((c) => _buildCommunityTile(c, isDark)),
+              ],
             ],
           ),
         ),
